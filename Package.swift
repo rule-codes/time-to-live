@@ -25,6 +25,17 @@ let package = Package(
             targets: ["Time To Live Dependencies"]
         ),
     ],
+    traits: [
+        .trait(
+            name: "Store",
+            description: "Time To Live Store: TimeToLive.Store, over cache, cardinal and lock"
+        ),
+        .trait(
+            name: "Dependencies",
+            description: "Time To Live Dependencies: the current instant from the clock dependency, over dependencies",
+            enabledTraits: ["Store"]
+        ),
+    ],
     dependencies: [
         .package(
             url: "https://github.com/rule-codes/cache",
