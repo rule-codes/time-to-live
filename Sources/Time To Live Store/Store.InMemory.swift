@@ -1,4 +1,6 @@
 import Cache
+public import Cardinal
+import Lock
 public import Time_To_Live
 
 extension Store {
@@ -8,12 +10,11 @@ extension Store {
         Value: Sendable,
         Instant: Swift.InstantProtocol
     >: Sendable {
-        private let cache: Cache<Key, Entry>.Bounded
-        private let capacity: Int
+        private let cache: Lock<Cache<Key, Entry>.Bounded>
 
-        public init(capacity: Int = 1000) {
-            self.cache = Cache<Key, Entry>.Bounded(capacity: capacity)
-            self.capacity = capacity
+        /// A store that holds `capacity` entries. Traps unless `capacity` is positive.
+        public init(capacity: Cardinal = 1000) {
+            self.cache = Lock(Cache<Key, Entry>.Bounded(capacity: capacity))
         }
     }
 }
@@ -24,28 +25,32 @@ extension Store.InMemory {
     /// entry is evicted even if it is live and an expired one still holds a slot. Prefer
     /// ``insert(_:forKey:ttl:at:)``.
     public func insert(_ value: Value, forKey key: Key, ttl: TTL<Instant>) {
-        cache.insert(Entry(value: value, ttl: ttl), forKey: key)
+        cache.withLock { $0.insert(Entry(value: value, ttl: ttl), forKey: key) }
     }
 
     /// Inserts a value at `instant`: when the store is full, entries expired at `instant` are
     /// removed first, so a live entry is evicted only when no expired one holds a slot.
     public func insert(_ value: Value, forKey key: Key, ttl: TTL<Instant>, at instant: Instant) {
-        if cache.count >= capacity, cache.getValue(forKey: key) == nil {
-            prune(at: instant)
+        cache.withLock { cache in
+            if cache.count >= Int(clamping: cache.capacity), cache.value(forKey: key) == nil {
+                cache.filter { _, entry in !entry.ttl.isExpired(at: instant) }
+            }
+            cache.insert(Entry(value: value, ttl: ttl), forKey: key)
         }
-        insert(value, forKey: key, ttl: ttl)
     }
 }
 
 extension Store.InMemory {
 
     public func value(forKey key: Key, at instant: Instant) -> Value? {
-        guard let entry = cache.getValue(forKey: key) else { return nil }
-        guard !entry.ttl.isExpired(at: instant) else {
-            cache.removeValue(forKey: key)
-            return nil
+        cache.withLock { cache in
+            guard let entry = cache.value(forKey: key) else { return nil }
+            guard !entry.ttl.isExpired(at: instant) else {
+                cache.removeValue(forKey: key)
+                return nil
+            }
+            return entry.value
         }
-        return entry.value
     }
 }
 
@@ -53,25 +58,27 @@ extension Store.InMemory {
 
     @discardableResult
     public func removeValue(forKey key: Key) -> Value? {
-        cache.removeValue(forKey: key)?.value
+        cache.withLock { $0.removeValue(forKey: key)?.value }
     }
 
     public func prune(at instant: Instant) {
-        cache.filter { _, entry in !entry.ttl.isExpired(at: instant) }
+        cache.withLock { cache in
+            cache.filter { _, entry in !entry.ttl.isExpired(at: instant) }
+        }
     }
 
     public func removeAll() {
-        cache.removeAll()
+        cache.withLock { $0.removeAll() }
     }
 }
 
 extension Store.InMemory {
 
     public var count: Int {
-        cache.count
+        cache.withLock { $0.count }
     }
 
     public var isEmpty: Bool {
-        cache.isEmpty
+        cache.withLock { $0.isEmpty }
     }
 }

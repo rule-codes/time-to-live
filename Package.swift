@@ -34,7 +34,9 @@ let package = Package(
             url: "https://github.com/rule-codes/time",
             branch: "main"
         ),
+        .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/clock", branch: "main"),
+        .package(url: "https://github.com/rule-codes/lock", branch: "main"),
         .package(url: "https://github.com/rule-codes/dependencies", branch: "main"),
     ],
     targets: [
@@ -44,6 +46,8 @@ let package = Package(
             dependencies: [
                 .target(name: "Time To Live"),
                 .product(name: "Cache", package: "cache"),
+                .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Lock", package: "lock"),
             ]
         ),
         .testTarget(
