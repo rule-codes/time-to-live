@@ -25,6 +25,17 @@ let package = Package(
             targets: ["Time To Live Dependencies"]
         ),
     ],
+    traits: [
+        .trait(
+            name: "Store",
+            description: "Time To Live Store: TimeToLive.Store, over cache, cardinal and lock"
+        ),
+        .trait(
+            name: "Dependencies",
+            description: "Time To Live Dependencies: the current instant from the clock dependency, over dependencies",
+            enabledTraits: ["Store"]
+        ),
+    ],
     dependencies: [
         .package(
             url: "https://github.com/rule-codes/cache",
@@ -92,15 +103,15 @@ let package = Package(
 )
 
 for target in package.targets where ![.system, .binary, .plugin, .macro].contains(target.type) {
-    let ecosystem: [SwiftSetting] = [
-        .strictMemorySafety(),
-        .enableUpcomingFeature("ExistentialAny"),
-        .enableUpcomingFeature("InternalImportsByDefault"),
-        .enableUpcomingFeature("MemberImportVisibility"),
-        .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
-        .enableExperimentalFeature("Lifetimes"),
-        .enableUpcomingFeature("InferIsolatedConformances"),
-    ]
-
-    target.swiftSettings = (target.swiftSettings ?? []) + ecosystem
+    target.swiftSettings =
+        (target.swiftSettings ?? []) + [
+            .strictMemorySafety(),
+            .enableUpcomingFeature("ExistentialAny"),
+            .enableUpcomingFeature("InternalImportsByDefault"),
+            .enableUpcomingFeature("MemberImportVisibility"),
+            .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
+            .enableUpcomingFeature("InferIsolatedConformances"),
+            .enableExperimentalFeature("Lifetimes"),
+            .treatAllWarnings(as: .error),
+        ]
 }
