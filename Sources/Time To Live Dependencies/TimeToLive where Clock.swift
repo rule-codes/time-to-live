@@ -1,7 +1,7 @@
 #if Dependencies
     public import Clock_Concurrency
     import Dependencies
-    public import Time
+    import Time
     public import Time_To_Live
 
     extension TimeToLive where Instant == Clock.`Any`<Swift.Duration>.Instant {
