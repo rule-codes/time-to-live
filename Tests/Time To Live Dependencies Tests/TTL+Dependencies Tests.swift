@@ -24,7 +24,7 @@ extension `TTL+Dependencies Tests`.`TTL Dependencies Tests`.Unit {
         let test = Clock.Test()
         let clock = Clock.`Any`(test)
         let start = clock.now
-        let policy = TTL<Clock.`Any`<Time::Duration>.Instant>(.seconds(5), from: start)
+        let policy = TTL<Clock.`Any`<Swift.Duration>.Instant>(.seconds(5), from: start)
 
         await withDependencies {
             $0.clock = clock
@@ -41,7 +41,7 @@ extension `TTL+Dependencies Tests`.`TTL Dependencies Tests`.`Edge Case` {
     func `an absent duration remains unexpired`() {
         let test = Clock.Test()
         let clock = Clock.`Any`(test)
-        let policy = TTL<Clock.`Any`<Time::Duration>.Instant>(from: clock.now)
+        let policy = TTL<Clock.`Any`<Swift.Duration>.Instant>(from: clock.now)
 
         withDependencies {
             $0.clock = clock

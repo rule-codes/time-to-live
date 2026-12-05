@@ -4,12 +4,12 @@ public import Time
 import Time_To_Live
 public import Time_To_Live_Store
 
-extension Store.InMemory where Instant == Clock.`Any`<Time::Duration>.Instant {
+extension Store.InMemory where Instant == Clock.`Any`<Swift.Duration>.Instant {
 
     public func insert(
         _ value: Value,
         forKey key: Key,
-        expiresIn duration: Time::Duration? = nil
+        expiresIn duration: Swift.Duration? = nil
     ) {
         @Dependency(\.clock) var clock
         let now = clock.now

@@ -23,7 +23,7 @@ extension `Store.InMemory+Dependencies Tests`.`Store InMemory Dependencies Tests
     func `insert expiresIn and value resolve the injected clock`() async {
         let test = Clock.Test()
         let clock = Clock.`Any`(test)
-        let store = Store.InMemory<String, Int, Clock.`Any`<Time::Duration>.Instant>()
+        let store = Store.InMemory<String, Int, Clock.`Any`<Swift.Duration>.Instant>()
 
         await withDependencies {
             $0.clock = clock
@@ -40,7 +40,7 @@ extension `Store.InMemory+Dependencies Tests`.`Store InMemory Dependencies Tests
     func `an absent duration never expires`() async {
         let test = Clock.Test()
         let clock = Clock.`Any`(test)
-        let store = Store.InMemory<String, Int, Clock.`Any`<Time::Duration>.Instant>()
+        let store = Store.InMemory<String, Int, Clock.`Any`<Swift.Duration>.Instant>()
 
         await withDependencies {
             $0.clock = clock
@@ -56,7 +56,7 @@ extension `Store.InMemory+Dependencies Tests`.`Store InMemory Dependencies Tests
     func `prune drops entries expired at the injected instant`() async {
         let test = Clock.Test()
         let clock = Clock.`Any`(test)
-        let store = Store.InMemory<String, Int, Clock.`Any`<Time::Duration>.Instant>()
+        let store = Store.InMemory<String, Int, Clock.`Any`<Swift.Duration>.Instant>()
 
         await withDependencies {
             $0.clock = clock
