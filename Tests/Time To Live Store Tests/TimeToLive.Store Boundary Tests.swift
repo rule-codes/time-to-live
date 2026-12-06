@@ -33,7 +33,7 @@
             @Test
             func `the store never holds more entries than its capacity`() {
                 let store = TimeToLive<Time.Instant>.Store<Int, Int>(capacity: 2)
-                (0..<5).forEach { key in
+                for key in (0..<5) {
                     store.insert(key, forKey: key, ttl: TimeToLive(from: Self.t0))
                 }
 
