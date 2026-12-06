@@ -59,12 +59,6 @@
             cache.withLock { $0.removeValue(forKey: key)?.value }
         }
 
-        @available(*, deprecated, renamed: "remove(forKey:)")
-        @discardableResult
-        public func removeValue(forKey key: Key) -> Value? {
-            remove(forKey: key)
-        }
-
         public func prune(at instant: Instant) {
             cache.withLock { cache in
                 cache.filter { _, entry in !entry.ttl.isExpired(at: instant) }
