@@ -1,6 +1,7 @@
 #if Dependencies
     public import Clock_Concurrency
-    import Dependencies
+    import Clock_Dependency
+    import Dependency
     import Time
     public import Time_To_Live
 

@@ -46,9 +46,9 @@ let package = Package(
             branch: "main"
         ),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
-        .package(url: "https://github.com/rule-codes/clock", branch: "main"),
+        .package(url: "https://github.com/rule-codes/clock", branch: "main", traits: ["Dependency"]),
         .package(url: "https://github.com/rule-codes/lock", branch: "main"),
-        .package(url: "https://github.com/rule-codes/dependencies", branch: "main"),
+        .package(url: "https://github.com/rule-codes/dependency", branch: "main"),
     ],
     targets: [
         .target(name: "Time To Live"),
@@ -79,22 +79,24 @@ let package = Package(
         .target(
             name: "Time To Live Dependencies",
             dependencies: [
+                .product(name: "Clock Dependency", package: "clock"),
                 .target(name: "Time To Live"),
                 .target(name: "Time To Live Store"),
                 .product(name: "Clock Concurrency", package: "clock"),
-                .product(name: "Dependencies", package: "dependencies"),
+                .product(name: "Dependency", package: "dependency"),
                 .product(name: "Time", package: "time"),
             ]
         ),
         .testTarget(
             name: "Time To Live Dependencies Tests",
             dependencies: [
+                .product(name: "Clock Dependency", package: "clock"),
                 .target(name: "Time To Live Dependencies"),
                 .target(name: "Time To Live"),
                 .target(name: "Time To Live Store"),
                 .product(name: "Clock Concurrency", package: "clock"),
-                .product(name: "Dependencies", package: "dependencies"),
-                .product(name: "Dependencies Test Support", package: "dependencies"),
+                .product(name: "Dependency", package: "dependency"),
+                .product(name: "Dependency Test Support", package: "dependency"),
                 .product(name: "Time", package: "time"),
             ]
         ),

@@ -1,7 +1,8 @@
 #if Dependencies
     import Clock_Concurrency
-    import Dependencies
-    import Dependencies_Test_Support
+    import Clock_Dependency
+    import Dependency
+    import Dependency_Test_Support
     import Testing
     import Time
     import Time_To_Live
