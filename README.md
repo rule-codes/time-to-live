@@ -1,6 +1,6 @@
 # time-to-live
 
-Use this package when values should stop being served after a set time, and you want to decide expiry against an instant you pass in, from any clock. Start from `TimeToLive<Instant>` (its acronym `TTL` is a typealias) for the expiry rule alone, and `TimeToLive<Instant>.Store<Key, Value>` for a bounded in-memory store whose entries expire under it. The `Time To Live Store` product needs the trait `Store`. The `Time To Live Dependencies` product needs the trait `Dependencies`, which also enables `Store`, and adds overloads that take the current instant from the injected `clock` dependency instead. If you need to compute an expensive value once per key with no expiry, use `Cache<Key, Value>` from swift-cache.
+Use this package when values should stop being served after a set time, and you want to decide expiry against an instant you pass in, from any clock. Start from `TimeToLive<Instant>` (its acronym `TTL` is a typealias) for the expiry rule alone, and `TimeToLive<Instant>.Store<Key, Value>` for a bounded in-memory store whose entries expire under it. The `Time To Live Store` product needs the trait `Store`. The `Time To Live Dependencies` product needs the trait `Dependencies`, which also enables `Store`, and adds overloads that take the current instant from the injected `clock` dependency instead. If you need to compute an expensive value once per key with no expiry, use `Cache<Key, Value>` from cache.
 
 ## Laws
 
