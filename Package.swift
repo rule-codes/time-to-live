@@ -28,7 +28,7 @@ let package = Package(
     traits: [
         .trait(
             name: "Store",
-            description: "Time To Live Store: TimeToLive.Store, over cache, cardinal and lock"
+            description: "Time To Live Store: TTL.Store, over cache, cardinal and lock"
         ),
         .trait(
             name: "Dependencies",

@@ -1,10 +1,10 @@
-/// How long a value is served: its expiration instant, or none.
-public struct TimeToLive<Instant: Swift.InstantProtocol>: Sendable where Instant: Sendable {
+@frozen
+public struct `Time To Live`<Instant: Swift.InstantProtocol>: Sendable where Instant: Sendable {
 
     public let expiration: Instant?
 }
 
-extension TimeToLive {
+extension `Time To Live` {
 
     @inlinable
     public init(_ duration: Instant.Duration? = nil, from start: Instant) {

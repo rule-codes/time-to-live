@@ -6,7 +6,7 @@
     public import Time_To_Live
     public import Time_To_Live_Store
 
-    extension TimeToLive.Store where Instant == Clock.`Any`<Swift.Duration>.Instant {
+    extension TTL.Store where Instant == Clock.`Any`<Swift.Duration>.Instant {
 
         public func insert(
             _ value: Value,
@@ -15,7 +15,7 @@
         ) {
             @Dependency(\.clock) var clock
             let now = clock.now
-            insert(value, forKey: key, ttl: TimeToLive(duration, from: now), at: now)
+            insert(value, forKey: key, ttl: TTL(duration, from: now), at: now)
         }
 
         public func value(forKey key: Key) -> Value? {

@@ -1,2 +1,1 @@
-/// The acronym of ``TimeToLive``.
-public typealias TTL = TimeToLive
+public typealias TTL = `Time To Live`

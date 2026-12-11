@@ -4,13 +4,13 @@ import Time
 @testable import Time_To_Live
 
 @Suite
-struct `TimeToLive Tests` {
+struct `TTL Tests` {
     @Suite
     struct Unit {
         @Test
         func `missing duration never expires`() throws {
             let start = Time.Instant(secondsSinceUnixEpoch: 1_000_000)
-            let policy = TimeToLive<Time.Instant>(from: start)
+            let policy = TTL<Time.Instant>(from: start)
 
             #expect(policy.expiration == nil)
             #expect(!policy.isExpired(at: start))
@@ -22,7 +22,7 @@ struct `TimeToLive Tests` {
         @Test
         func `negative duration is already expired`() throws {
             let start = Time.Instant(secondsSinceUnixEpoch: 1_000_000)
-            let policy = TimeToLive<Time.Instant>(.seconds(-1), from: start)
+            let policy = TTL<Time.Instant>(.seconds(-1), from: start)
 
             #expect(policy.isExpired(at: start))
         }
@@ -33,7 +33,7 @@ struct `TimeToLive Tests` {
         @Test
         func `duration creates an expiry deadline`() throws {
             let start = Time.Instant(secondsSinceUnixEpoch: 1_000_000)
-            let policy = TimeToLive<Time.Instant>(.seconds(1), from: start)
+            let policy = TTL<Time.Instant>(.seconds(1), from: start)
 
             #expect(policy.expiration == start.advanced(by: .seconds(1)))
             #expect(!policy.isExpired(at: start))
@@ -41,9 +41,9 @@ struct `TimeToLive Tests` {
         }
 
         @Test
-        func `TTL is the acronym of TimeToLive`() throws {
+        func `TTL is the acronym of TTL`() throws {
             let start = Time.Instant(secondsSinceUnixEpoch: 1_000_000)
-            let policy: TTL<Time.Instant> = TimeToLive(.seconds(1), from: start)
+            let policy: TTL<Time.Instant> = TTL(.seconds(1), from: start)
 
             #expect(policy.expiration == start.advanced(by: .seconds(1)))
         }

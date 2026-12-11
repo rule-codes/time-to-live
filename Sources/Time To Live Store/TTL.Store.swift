@@ -1,34 +1,27 @@
 #if Store
-    import Cache
+    public import Cache
     public import Cardinal
-    import Lock
+    public import Lock
     public import Time_To_Live
 
-    extension TimeToLive {
+    extension TTL {
 
-        /// A bounded in-memory store whose entries expire under a ``TimeToLive``.
-        public struct Store<Key: Hashable & Sendable, Value: Sendable>: Sendable {
-            private let cache: Lock<Cache<Key, Entry>.Bounded>
+        @frozen public struct Store<Key: Hashable & Sendable, Value: Sendable>: Sendable {
+            @usableFromInline internal let cache: Lock<Cache<Key, Entry>.Bounded>
 
-            /// A store that holds `capacity` entries. Traps unless `capacity` is positive.
             public init(capacity: Cardinal = 1000) {
                 self.cache = Lock(Cache<Key, Entry>.Bounded(capacity: capacity))
             }
         }
     }
 
-    extension TimeToLive.Store {
+    extension TTL.Store {
 
-        /// Inserts a value without knowing the current instant: when the store is full, the oldest
-        /// entry is evicted even if it is live and an expired one still holds a slot. Prefer
-        /// ``insert(_:forKey:ttl:at:)``.
-        public func insert(_ value: Value, forKey key: Key, ttl: TimeToLive) {
+        public func insert(_ value: Value, forKey key: Key, ttl: TTL<Instant>) {
             cache.withLock { $0.insert(Entry(value: value, ttl: ttl), forKey: key) }
         }
 
-        /// Inserts a value at `instant`: when the store is full, entries expired at `instant` are
-        /// removed first, so a live entry is evicted only when no expired one holds a slot.
-        public func insert(_ value: Value, forKey key: Key, ttl: TimeToLive, at instant: Instant) {
+        public func insert(_ value: Value, forKey key: Key, ttl: TTL<Instant>, at instant: Instant) {
             cache.withLock { cache in
                 if cache.count >= Int(clamping: cache.capacity), cache.value(forKey: key) == nil {
                     cache.filter { _, entry in !entry.ttl.isExpired(at: instant) }
@@ -38,7 +31,7 @@
         }
     }
 
-    extension TimeToLive.Store {
+    extension TTL.Store {
 
         public func value(forKey key: Key, at instant: Instant) -> Value? {
             cache.withLock { cache in
@@ -52,7 +45,7 @@
         }
     }
 
-    extension TimeToLive.Store {
+    extension TTL.Store {
 
         @discardableResult
         public func remove(forKey key: Key) -> Value? {
@@ -70,7 +63,7 @@
         }
     }
 
-    extension TimeToLive.Store {
+    extension TTL.Store {
 
         public var count: Int {
             cache.withLock { $0.count }

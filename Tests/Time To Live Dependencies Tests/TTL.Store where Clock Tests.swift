@@ -10,23 +10,23 @@
 
     @testable import Time_To_Live_Dependencies
 
-    enum `TimeToLive.Store where Clock Tests` {}
+    enum `TTL.Store where Clock Tests` {}
 
-    extension `TimeToLive.Store where Clock Tests` {
+    extension `TTL.Store where Clock Tests` {
         @Suite
-        struct `TimeToLive Store Dependencies Tests` {
+        struct `TTL Store Dependencies Tests` {
             @Suite struct Unit {}
             @Suite struct `Edge Case` {}
             @Suite struct Integration {}
         }
     }
 
-    extension `TimeToLive.Store where Clock Tests`.`TimeToLive Store Dependencies Tests`.Unit {
+    extension `TTL.Store where Clock Tests`.`TTL Store Dependencies Tests`.Unit {
         @Test
         func `insert expiresIn and value resolve the injected clock`() async {
             let test = Clock.Test()
             let clock = Clock.`Any`(test)
-            let store = TimeToLive<Clock.`Any`<Swift.Duration>.Instant>.Store<String, Int>()
+            let store = TTL<Clock.`Any`<Swift.Duration>.Instant>.Store<String, Int>()
 
             await withDependencies {
                 $0.clock = clock
@@ -43,7 +43,7 @@
         func `an absent duration never expires`() async {
             let test = Clock.Test()
             let clock = Clock.`Any`(test)
-            let store = TimeToLive<Clock.`Any`<Swift.Duration>.Instant>.Store<String, Int>()
+            let store = TTL<Clock.`Any`<Swift.Duration>.Instant>.Store<String, Int>()
 
             await withDependencies {
                 $0.clock = clock
@@ -59,7 +59,7 @@
         func `prune drops entries expired at the injected instant`() async {
             let test = Clock.Test()
             let clock = Clock.`Any`(test)
-            let store = TimeToLive<Clock.`Any`<Swift.Duration>.Instant>.Store<String, Int>()
+            let store = TTL<Clock.`Any`<Swift.Duration>.Instant>.Store<String, Int>()
 
             await withDependencies {
                 $0.clock = clock
