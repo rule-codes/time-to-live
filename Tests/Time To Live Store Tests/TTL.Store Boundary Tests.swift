@@ -12,66 +12,66 @@
             private static let t0 = Time.Instant(secondsSinceUnixEpoch: 1_000_000)
 
             @Test
-            func `a value is gone at exactly its expiration`() {
+            func `a value is gone at exactly its expiration`() async {
                 let store = TTL<Time.Instant>.Store<String, Int>()
-                store.insert(1, forKey: "a", ttl: TTL(.seconds(10), from: Self.t0))
+                await store.insert(1, forKey: "a", ttl: TTL(.seconds(10), from: Self.t0))
 
-                #expect(store.value(forKey: "a", at: Self.t0.advanced(by: .seconds(10))) == nil)
-                #expect(store.isEmpty)
+                #expect(await store.value(forKey: "a", at: Self.t0.advanced(by: .seconds(10))) == nil)
+                #expect(await store.isEmpty)
             }
 
             @Test
-            func `re-inserting a key replaces its value and expiration`() {
+            func `re-inserting a key replaces its value and expiration`() async {
                 let store = TTL<Time.Instant>.Store<String, Int>()
-                store.insert(1, forKey: "a", ttl: TTL(.seconds(10), from: Self.t0))
-                store.insert(2, forKey: "a", ttl: TTL(.seconds(100), from: Self.t0))
+                await store.insert(1, forKey: "a", ttl: TTL(.seconds(10), from: Self.t0))
+                await store.insert(2, forKey: "a", ttl: TTL(.seconds(100), from: Self.t0))
 
-                #expect(store.count == 1)
-                #expect(store.value(forKey: "a", at: Self.t0.advanced(by: .seconds(50))) == 2)
+                #expect(await store.count == 1)
+                #expect(await store.value(forKey: "a", at: Self.t0.advanced(by: .seconds(50))) == 2)
             }
 
             @Test
-            func `the store never holds more entries than its capacity`() {
+            func `the store never holds more entries than its capacity`() async {
                 let store = TTL<Time.Instant>.Store<Int, Int>(capacity: 2)
                 for key in (0..<5) {
-                    store.insert(key, forKey: key, ttl: TTL(from: Self.t0))
+                    await store.insert(key, forKey: key, ttl: TTL(from: Self.t0))
                 }
 
-                #expect(store.count == 2)
+                #expect(await store.count == 2)
             }
 
             @Test
-            func `inserting into a full store evicts expired entries before a live one`() {
+            func `inserting into a full store evicts expired entries before a live one`() async {
                 let store = TTL<Time.Instant>.Store<String, Int>(capacity: 2)
-                store.insert(1, forKey: "live", ttl: TTL(.seconds(100), from: Self.t0))
-                store.insert(2, forKey: "expired", ttl: TTL(.seconds(10), from: Self.t0))
+                await store.insert(1, forKey: "live", ttl: TTL(.seconds(100), from: Self.t0))
+                await store.insert(2, forKey: "expired", ttl: TTL(.seconds(10), from: Self.t0))
 
                 let now = Self.t0.advanced(by: .seconds(50))
-                store.insert(3, forKey: "new", ttl: TTL(.seconds(100), from: now), at: now)
+                await store.insert(3, forKey: "new", ttl: TTL(.seconds(100), from: now), at: now)
 
-                #expect(store.count == 2)
-                #expect(store.value(forKey: "live", at: now) == 1)
-                #expect(store.value(forKey: "new", at: now) == 3)
+                #expect(await store.count == 2)
+                #expect(await store.value(forKey: "live", at: now) == 1)
+                #expect(await store.value(forKey: "new", at: now) == 3)
             }
 
             @Test
-            func `inserting into a full store with only live entries evicts the oldest`() {
+            func `inserting into a full store with only live entries evicts the oldest`() async {
                 let store = TTL<Time.Instant>.Store<String, Int>(capacity: 2)
-                store.insert(1, forKey: "first", ttl: TTL(.seconds(100), from: Self.t0), at: Self.t0)
-                store.insert(2, forKey: "second", ttl: TTL(.seconds(100), from: Self.t0), at: Self.t0)
-                store.insert(3, forKey: "third", ttl: TTL(.seconds(100), from: Self.t0), at: Self.t0)
+                await store.insert(1, forKey: "first", ttl: TTL(.seconds(100), from: Self.t0), at: Self.t0)
+                await store.insert(2, forKey: "second", ttl: TTL(.seconds(100), from: Self.t0), at: Self.t0)
+                await store.insert(3, forKey: "third", ttl: TTL(.seconds(100), from: Self.t0), at: Self.t0)
 
-                #expect(store.count == 2)
-                #expect(store.value(forKey: "first", at: Self.t0) == nil)
-                #expect(store.value(forKey: "third", at: Self.t0) == 3)
+                #expect(await store.count == 2)
+                #expect(await store.value(forKey: "first", at: Self.t0) == nil)
+                #expect(await store.value(forKey: "third", at: Self.t0) == 3)
             }
 
             @Test
-            func `pruning an empty store is a no-op`() {
+            func `pruning an empty store is a no-op`() async {
                 let store = TTL<Time.Instant>.Store<String, Int>()
-                store.prune(at: Self.t0)
+                await store.prune(at: Self.t0)
 
-                #expect(store.isEmpty)
+                #expect(await store.isEmpty)
             }
         }
     }

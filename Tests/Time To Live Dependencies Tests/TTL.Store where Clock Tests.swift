@@ -31,11 +31,11 @@
             await withDependencies {
                 $0.clock = clock
             } operation: {
-                store.insert(1, forKey: "a", expiresIn: .seconds(10))
-                #expect(store.value(forKey: "a") == 1)
+                await store.insert(1, forKey: "a", expiresIn: .seconds(10))
+                #expect(await store.value(forKey: "a") == 1)
 
                 await test.advance(by: .seconds(20))
-                #expect(store.value(forKey: "a") == nil)
+                #expect(await store.value(forKey: "a") == nil)
             }
         }
 
@@ -48,10 +48,10 @@
             await withDependencies {
                 $0.clock = clock
             } operation: {
-                store.insert(7, forKey: "eternal")
+                await store.insert(7, forKey: "eternal")
 
                 await test.advance(by: .seconds(10_000))
-                #expect(store.value(forKey: "eternal") == 7)
+                #expect(await store.value(forKey: "eternal") == 7)
             }
         }
 
@@ -64,14 +64,14 @@
             await withDependencies {
                 $0.clock = clock
             } operation: {
-                store.insert(1, forKey: "short", expiresIn: .seconds(10))
-                store.insert(2, forKey: "long", expiresIn: .seconds(100))
+                await store.insert(1, forKey: "short", expiresIn: .seconds(10))
+                await store.insert(2, forKey: "long", expiresIn: .seconds(100))
 
                 await test.advance(by: .seconds(50))
-                store.prune()
+                await store.prune()
 
-                #expect(store.count == 1)
-                #expect(store.value(forKey: "long") == 2)
+                #expect(await store.count == 1)
+                #expect(await store.value(forKey: "long") == 2)
             }
         }
     }

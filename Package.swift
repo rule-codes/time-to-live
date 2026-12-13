@@ -28,7 +28,7 @@ let package = Package(
     traits: [
         .trait(
             name: "Store",
-            description: "Time To Live Store: TTL.Store, over cache, cardinal and lock"
+            description: "Time To Live Store: TTL.Store, an actor over cache and cardinal"
         ),
         .trait(
             name: "Dependencies",
@@ -47,7 +47,6 @@ let package = Package(
         ),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/clock", branch: "main", traits: ["Dependency"]),
-        .package(url: "https://github.com/rule-codes/lock", branch: "main"),
         .package(url: "https://github.com/rule-codes/dependency", branch: "main"),
     ],
     targets: [
@@ -58,7 +57,6 @@ let package = Package(
                 .target(name: "Time To Live"),
                 .product(name: "Cache", package: "cache"),
                 .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "Lock", package: "lock"),
             ]
         ),
         .testTarget(
