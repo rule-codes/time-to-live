@@ -21,7 +21,7 @@
     }
 
     extension `TTL where Clock Tests`.`TTL Dependencies Tests`.Unit {
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `the injected clock supplies the current instant`() async {
             let test = Clock.Test()
             let clock = Clock.`Any`(test)

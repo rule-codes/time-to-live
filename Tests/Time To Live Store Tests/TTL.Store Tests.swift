@@ -18,7 +18,7 @@
     extension `TTL.Store Tests`.`TTL Store Tests` {
         @Suite
         struct Lookup {
-            @Test
+            @Test(.timeLimit(.minutes(1)))
             func `returns a live value`() async throws {
                 let t0 = Time.Instant(secondsSinceUnixEpoch: 1_000_000)
                 let store = TTL<Time.Instant>.Store<String, Int>()
@@ -29,7 +29,7 @@
                 #expect(await store.value(forKey: "missing", at: t0) == nil)
             }
 
-            @Test
+            @Test(.timeLimit(.minutes(1)))
             func `a policy with no expiration never expires`() async throws {
                 let t0 = Time.Instant(secondsSinceUnixEpoch: 1_000_000)
                 let store = TTL<Time.Instant>.Store<String, Int>()
@@ -43,7 +43,7 @@
 
         @Suite
         struct Expiry {
-            @Test
+            @Test(.timeLimit(.minutes(1)))
             func `an expired value is absent and removed on lookup`() async throws {
                 let t0 = Time.Instant(secondsSinceUnixEpoch: 1_000_000)
                 let store = TTL<Time.Instant>.Store<String, Int>()
@@ -57,7 +57,7 @@
                 #expect(await store.count == 0)
             }
 
-            @Test
+            @Test(.timeLimit(.minutes(1)))
             func `prune removes only the expired entries`() async throws {
                 let t0 = Time.Instant(secondsSinceUnixEpoch: 1_000_000)
                 let store = TTL<Time.Instant>.Store<String, Int>()
@@ -78,7 +78,7 @@
 
         @Suite
         struct Removal {
-            @Test
+            @Test(.timeLimit(.minutes(1)))
             func `remove returns and removes the entry`() async throws {
                 let t0 = Time.Instant(secondsSinceUnixEpoch: 1_000_000)
                 let store = TTL<Time.Instant>.Store<String, Int>()
@@ -90,7 +90,7 @@
                 #expect(await store.value(forKey: "k", at: t0) == nil)
             }
 
-            @Test
+            @Test(.timeLimit(.minutes(1)))
             func `removeAll empties the store`() async throws {
                 let t0 = Time.Instant(secondsSinceUnixEpoch: 1_000_000)
                 let store = TTL<Time.Instant>.Store<String, Int>()
@@ -107,7 +107,7 @@
 
         @Suite
         struct Capacity {
-            @Test
+            @Test(.timeLimit(.minutes(1)))
             func `inserting a new key at capacity evicts the oldest`() async throws {
                 let t0 = Time.Instant(secondsSinceUnixEpoch: 1_000_000)
                 let store = TTL<Time.Instant>.Store<String, Int>(capacity: 2)
@@ -122,7 +122,7 @@
                 #expect(await store.value(forKey: "c", at: t0) == 3)
             }
 
-            @Test
+            @Test(.timeLimit(.minutes(1)))
             func `replacing an existing key does not evict`() async throws {
                 let t0 = Time.Instant(secondsSinceUnixEpoch: 1_000_000)
                 let store = TTL<Time.Instant>.Store<String, Int>(capacity: 2)

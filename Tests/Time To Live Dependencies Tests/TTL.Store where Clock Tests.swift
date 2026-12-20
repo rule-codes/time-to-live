@@ -22,7 +22,7 @@
     }
 
     extension `TTL.Store where Clock Tests`.`TTL Store Dependencies Tests`.Unit {
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `insert expiresIn and value resolve the injected clock`() async {
             let test = Clock.Test()
             let clock = Clock.`Any`(test)
@@ -39,7 +39,7 @@
             }
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `an absent duration never expires`() async {
             let test = Clock.Test()
             let clock = Clock.`Any`(test)
@@ -55,7 +55,7 @@
             }
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `prune drops entries expired at the injected instant`() async {
             let test = Clock.Test()
             let clock = Clock.`Any`(test)
