@@ -77,12 +77,12 @@ let package = Package(
         .target(
             name: "Time To Live Dependencies",
             dependencies: [
-                .product(name: "Clock Dependency", package: "clock"),
+                .product(name: "Clock Dependency", package: "clock", condition: .when(traits: ["Dependencies"])),
                 .target(name: "Time To Live"),
                 .target(name: "Time To Live Store"),
-                .product(name: "Clock Concurrency", package: "clock"),
-                .product(name: "Dependency", package: "dependency"),
-                .product(name: "Time", package: "time"),
+                .product(name: "Clock Concurrency", package: "clock", condition: .when(traits: ["Dependencies"])),
+                .product(name: "Dependency", package: "dependency", condition: .when(traits: ["Dependencies"])),
+                .product(name: "Time", package: "time", condition: .when(traits: ["Dependencies"])),
             ]
         ),
         .testTarget(
