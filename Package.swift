@@ -21,8 +21,8 @@ let package = Package(
             targets: ["Time To Live Store"]
         ),
         .library(
-            name: "Time To Live Dependencies",
-            targets: ["Time To Live Dependencies"]
+            name: "Time To Live Dependency",
+            targets: ["Time To Live Dependency"]
         ),
     ],
     traits: [
@@ -31,8 +31,8 @@ let package = Package(
             description: "Time To Live Store: TTL.Store, an actor over cache and cardinal"
         ),
         .trait(
-            name: "Dependencies",
-            description: "Time To Live Dependencies: the current instant from the clock dependency, over dependencies",
+            name: "Dependency",
+            description: "Time To Live Dependency: the current instant from the clock dependency, over dependencies",
             enabledTraits: ["Store"]
         ),
     ],
@@ -75,26 +75,26 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Time To Live Dependencies",
+            name: "Time To Live Dependency",
             dependencies: [
-                .product(name: "Clock Dependency", package: "clock", condition: .when(traits: ["Dependencies"])),
+                .product(name: "Clock Dependency", package: "clock", condition: .when(traits: ["Dependency"])),
                 .target(name: "Time To Live"),
                 .target(name: "Time To Live Store"),
-                .product(name: "Clock Concurrency", package: "clock", condition: .when(traits: ["Dependencies"])),
-                .product(name: "Dependency", package: "dependency", condition: .when(traits: ["Dependencies"])),
-                .product(name: "Time", package: "time", condition: .when(traits: ["Dependencies"])),
+                .product(name: "Clock Concurrency", package: "clock", condition: .when(traits: ["Dependency"])),
+                .product(name: "Dependency", package: "dependency", condition: .when(traits: ["Dependency"])),
+                .product(name: "Time", package: "time", condition: .when(traits: ["Dependency"])),
             ]
         ),
         .testTarget(
-            name: "Time To Live Dependencies Tests",
+            name: "Time To Live Dependency Tests",
             dependencies: [
-                .product(name: "Clock Dependency", package: "clock", condition: .when(traits: ["Dependencies"])),
-                .target(name: "Time To Live Dependencies"),
+                .product(name: "Clock Dependency", package: "clock", condition: .when(traits: ["Dependency"])),
+                .target(name: "Time To Live Dependency"),
                 .target(name: "Time To Live"),
                 .target(name: "Time To Live Store"),
-                .product(name: "Clock Concurrency", package: "clock", condition: .when(traits: ["Dependencies"])),
-                .product(name: "Dependency", package: "dependency", condition: .when(traits: ["Dependencies"])),
-                .product(name: "Dependency Test Support", package: "dependency", condition: .when(traits: ["Dependencies"])),
+                .product(name: "Clock Concurrency", package: "clock", condition: .when(traits: ["Dependency"])),
+                .product(name: "Dependency", package: "dependency", condition: .when(traits: ["Dependency"])),
+                .product(name: "Dependency Test Support", package: "dependency", condition: .when(traits: ["Dependency"])),
                 .product(name: "Time", package: "time"),
             ]
         ),

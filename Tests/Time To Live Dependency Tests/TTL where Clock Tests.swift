@@ -1,4 +1,4 @@
-#if Dependencies
+#if Dependency
     import Clock_Concurrency
     import Clock_Dependency
     import Dependency
@@ -7,20 +7,20 @@
     import Time
     import Time_To_Live
 
-    @testable import Time_To_Live_Dependencies
+    @testable import Time_To_Live_Dependency
 
     enum `TTL where Clock Tests` {}
 
     extension `TTL where Clock Tests` {
         @Suite
-        struct `TTL Dependencies Tests` {
+        struct `TTL Dependency Tests` {
             @Suite struct Unit {}
             @Suite struct `Edge Case` {}
             @Suite struct Integration {}
         }
     }
 
-    extension `TTL where Clock Tests`.`TTL Dependencies Tests`.Unit {
+    extension `TTL where Clock Tests`.`TTL Dependency Tests`.Unit {
         @Test(.timeLimit(.minutes(1)))
         func `the injected clock supplies the current instant`() async {
             let test = Clock.Test()
@@ -38,7 +38,7 @@
         }
     }
 
-    extension `TTL where Clock Tests`.`TTL Dependencies Tests`.`Edge Case` {
+    extension `TTL where Clock Tests`.`TTL Dependency Tests`.`Edge Case` {
         @Test
         func `an absent duration remains unexpired`() {
             let test = Clock.Test()

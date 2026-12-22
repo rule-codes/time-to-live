@@ -5,7 +5,7 @@
     import Dependency
     import Testing
     import Time_To_Live
-    import Time_To_Live_Dependencies
+    import Time_To_Live_Dependency
     import Time_To_Live_Store
 
     extension Allocations {

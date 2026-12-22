@@ -11,18 +11,18 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.package(url: "https://github.com/rule-codes/time-to-live", branch: "main")`
 - `.product(name: "Time To Live", package: "time-to-live")`
 - `.product(name: "Time To Live Store", package: "time-to-live")`
-- `.product(name: "Time To Live Dependencies", package: "time-to-live")`
+- `.product(name: "Time To Live Dependency", package: "time-to-live")`
 
 ## Products
 
 - `Time To Live` (library)
 - `Time To Live Store` (library)
-- `Time To Live Dependencies` (library)
+- `Time To Live Dependency` (library)
 
 ## Traits
 
 - `Store`
-- `Dependencies`
+- `Dependency`
 
 ## Platforms
 
