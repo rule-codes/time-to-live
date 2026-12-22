@@ -88,13 +88,13 @@ let package = Package(
         .testTarget(
             name: "Time To Live Dependencies Tests",
             dependencies: [
-                .product(name: "Clock Dependency", package: "clock"),
+                .product(name: "Clock Dependency", package: "clock", condition: .when(traits: ["Dependencies"])),
                 .target(name: "Time To Live Dependencies"),
                 .target(name: "Time To Live"),
                 .target(name: "Time To Live Store"),
-                .product(name: "Clock Concurrency", package: "clock"),
-                .product(name: "Dependency", package: "dependency"),
-                .product(name: "Dependency Test Support", package: "dependency"),
+                .product(name: "Clock Concurrency", package: "clock", condition: .when(traits: ["Dependencies"])),
+                .product(name: "Dependency", package: "dependency", condition: .when(traits: ["Dependencies"])),
+                .product(name: "Dependency Test Support", package: "dependency", condition: .when(traits: ["Dependencies"])),
                 .product(name: "Time", package: "time"),
             ]
         ),
