@@ -2,7 +2,7 @@
 
 Use this package when values should stop being served after a set time, and you want to decide expiry against an instant you pass in, from any clock.
 
-Class: composition.
+Class: atom.
 
 Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
 
@@ -10,8 +10,8 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `.package(url: "https://github.com/rule-codes/time-to-live", branch: "main")`
 - `.product(name: "Time To Live", package: "time-to-live")`
-- `.product(name: "Time To Live Store", package: "time-to-live")`
-- `.product(name: "Time To Live Dependency", package: "time-to-live")`
+- `.product(name: "Time To Live Store", package: "time-to-live")`, which needs `traits: ["Store"]` on the `.package` line
+- `.product(name: "Time To Live Dependency", package: "time-to-live")`, which needs `traits: ["Dependency"]` on the `.package` line
 
 ## Products
 
