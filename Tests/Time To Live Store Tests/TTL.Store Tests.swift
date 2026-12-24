@@ -123,6 +123,21 @@
             }
 
             @Test(.timeLimit(.minutes(1)))
+            func `a new key at capacity drops the expired entries before the oldest`() async throws {
+                let t0 = Time.Instant(secondsSinceUnixEpoch: 1_000_000)
+                let later = t0.advanced(by: .seconds(20))
+                let store = TTL<Time.Instant>.Store<String, Int>(capacity: 2)
+
+                await store.insert(1, forKey: "a", ttl: TTL(.seconds(60), from: t0), at: t0)
+                await store.insert(2, forKey: "b", ttl: TTL(.seconds(10), from: t0), at: t0)
+                await store.insert(3, forKey: "c", ttl: TTL(.seconds(60), from: later), at: later)
+
+                #expect(await store.value(forKey: "a", at: later) == 1)
+                #expect(await store.value(forKey: "b", at: later) == nil)
+                #expect(await store.value(forKey: "c", at: later) == 3)
+            }
+
+            @Test(.timeLimit(.minutes(1)))
             func `replacing an existing key does not evict`() async throws {
                 let t0 = Time.Instant(secondsSinceUnixEpoch: 1_000_000)
                 let store = TTL<Time.Instant>.Store<String, Int>(capacity: 2)
