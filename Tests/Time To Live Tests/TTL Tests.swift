@@ -26,6 +26,21 @@ struct `TTL Tests` {
 
             #expect(policy.isExpired(at: start))
         }
+
+        @Test
+        func `a policy can end at the last instant its clock can state`() throws {
+            let start = Time.Instant(secondsSinceUnixEpoch: .max - 1)
+            let policy = TTL<Time.Instant>(.seconds(1), from: start)
+
+            #expect(policy.expiration == Time.Instant(secondsSinceUnixEpoch: .max))
+        }
+
+        @Test(.timeLimit(.minutes(1)))
+        func `a policy that ends past the last instant of its clock stops the process`() async {
+            await #expect(processExitsWith: .failure) {
+                _ = TTL<Time.Instant>(.seconds(1), from: Time.Instant(secondsSinceUnixEpoch: .max))
+            }
+        }
     }
 
     @Suite

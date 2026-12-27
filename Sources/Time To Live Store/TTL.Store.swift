@@ -7,9 +7,11 @@
 
         public actor Store<Key: Hashable & Sendable, Value: Sendable> {
             @usableFromInline internal var cache: Cache<Key, Entry>.Bounded
+            private let limit: Int
 
             public init(capacity: Cardinal = 1000) {
-                self.cache = Cache<Key, Entry>.Bounded(capacity: capacity)
+                self.cache = Cache<Key, Entry>.Bounded(capacity: max(capacity, 1))
+                self.limit = Int(clamping: capacity)
             }
         }
     }
@@ -17,11 +19,13 @@
     extension TTL.Store {
 
         public func insert(_ value: Value, forKey key: Key, ttl: TTL<Instant>) {
+            guard limit > 0 else { return }
             cache.insert(Entry(value: value, ttl: ttl), forKey: key)
         }
 
         public func insert(_ value: Value, forKey key: Key, ttl: TTL<Instant>, at instant: Instant) {
-            if cache.count >= Int(clamping: cache.capacity), cache.value(forKey: key) == nil {
+            guard limit > 0 else { return }
+            if cache.count >= limit, cache.value(forKey: key) == nil {
                 cache.filter { _, entry in !entry.ttl.isExpired(at: instant) }
             }
             cache.insert(Entry(value: value, ttl: ttl), forKey: key)

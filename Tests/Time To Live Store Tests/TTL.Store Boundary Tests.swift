@@ -67,6 +67,19 @@
             }
 
             @Test(.timeLimit(.minutes(1)))
+            func `a store of capacity zero holds nothing`() async {
+                let store = TTL<Time.Instant>.Store<String, Int>(capacity: 0)
+                await store.insert(1, forKey: "a", ttl: TTL(from: Self.t0))
+                await store.insert(2, forKey: "b", ttl: TTL(from: Self.t0), at: Self.t0)
+                await store.prune(at: Self.t0)
+
+                #expect(await store.value(forKey: "a", at: Self.t0) == nil)
+                #expect(await store.remove(forKey: "b") == nil)
+                #expect(await store.count == 0)
+                #expect(await store.isEmpty)
+            }
+
+            @Test(.timeLimit(.minutes(1)))
             func `pruning an empty store is a no-op`() async {
                 let store = TTL<Time.Instant>.Store<String, Int>()
                 await store.prune(at: Self.t0)

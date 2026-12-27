@@ -75,4 +75,34 @@
             }
         }
     }
+
+    extension `TTL.Store where Clock Tests`.`TTL Store Dependency Tests`.`Edge Case` {
+        @Test(.timeLimit(.minutes(1)))
+        func `a value can expire at the last instant the clock can state`() async {
+            let test = Clock.Test()
+            let store = TTL<Clock.`Any`<Swift.Duration>.Instant>.Store<String, Int>()
+
+            await withDependencies {
+                $0.clock = Clock.`Any`(test)
+            } operation: {
+                await store.insert(1, forKey: "a", expiresIn: Swift.Duration(attoseconds: .max))
+                #expect(await store.value(forKey: "a") == 1)
+            }
+        }
+
+        @Test(.timeLimit(.minutes(1)))
+        func `a value that expires past the last instant of the clock stops the process`() async {
+            await #expect(processExitsWith: .failure) {
+                let test = Clock.Test()
+                let store = TTL<Clock.`Any`<Swift.Duration>.Instant>.Store<String, Int>()
+
+                await withDependencies {
+                    $0.clock = Clock.`Any`(test)
+                } operation: {
+                    await test.advance(by: Swift.Duration(attoseconds: 1))
+                    await store.insert(1, forKey: "a", expiresIn: Swift.Duration(attoseconds: .max))
+                }
+            }
+        }
+    }
 #endif

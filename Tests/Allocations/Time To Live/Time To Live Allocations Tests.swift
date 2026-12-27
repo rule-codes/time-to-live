@@ -4,10 +4,8 @@
     import Time_To_Live
 
     extension Allocations {
-        // SAFETY: made once and never mutated; the suite runs serialized.
-        nonisolated(unsafe) static let start: ContinuousClock.Instant = ContinuousClock.now
-        // SAFETY: made once and never mutated; the suite runs serialized.
-        nonisolated(unsafe) static let policy: TTL<ContinuousClock.Instant> = TTL(.seconds(1), from: Self.start)
+        static let start: ContinuousClock.Instant = ContinuousClock.now
+        static let policy: TTL<ContinuousClock.Instant> = TTL(.seconds(1), from: Self.start)
 
         @Test
         func `TTL.init(_:from:) makes no allocation`() {

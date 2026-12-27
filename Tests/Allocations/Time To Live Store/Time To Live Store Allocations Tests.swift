@@ -7,10 +7,8 @@
     extension Allocations {
         typealias Policy = TTL<ContinuousClock.Instant>
 
-        // SAFETY: made once and never mutated; the suite runs serialized.
-        nonisolated(unsafe) static let start: ContinuousClock.Instant = ContinuousClock.now
-        // SAFETY: made once and never mutated; the suite runs serialized.
-        nonisolated(unsafe) static let policy: Policy = Policy(.seconds(1), from: Self.start)
+        static let start: ContinuousClock.Instant = ContinuousClock.now
+        static let policy: Policy = Policy(.seconds(1), from: Self.start)
         static let store: Policy.Store<Int, Int> = Policy.Store<Int, Int>(capacity: 4)
 
         @Test

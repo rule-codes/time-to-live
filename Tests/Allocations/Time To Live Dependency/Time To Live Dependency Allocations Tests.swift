@@ -11,10 +11,8 @@
     extension Allocations {
         typealias Instant = Clock.`Any`<Swift.Duration>.Instant
 
-        // SAFETY: made once and never mutated; the suite runs serialized.
-        nonisolated(unsafe) static let clock: Clock.`Any`<Swift.Duration> = Clock.`Any`(Clock.Immediate())
-        // SAFETY: made once and never mutated; the suite runs serialized.
-        nonisolated(unsafe) static let policy: TTL<Instant> = TTL(.seconds(1), from: Self.clock.now)
+        static let clock: Clock.`Any`<Swift.Duration> = Clock.`Any`(Clock.Immediate())
+        static let policy: TTL<Instant> = TTL(.seconds(1), from: Self.clock.now)
         static let store: TTL<Instant>.Store<Int, Int> = TTL<Instant>.Store<Int, Int>(capacity: 4)
 
         static func counting(_ call: Swift.String, expected: Swift.UInt, _ body: () -> Swift.Void) {
