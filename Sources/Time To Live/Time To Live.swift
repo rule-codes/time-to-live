@@ -1,5 +1,5 @@
 @frozen
-public struct `Time To Live`<Instant: Swift.InstantProtocol>: Sendable where Instant: Sendable {
+public struct `Time To Live`<Instant: Swift.InstantProtocol> where Instant: Sendable {
 
     public let expiration: Instant?
 }
@@ -17,3 +17,6 @@ extension `Time To Live` {
         return instant >= expiration
     }
 }
+
+extension `Time To Live`: Swift.Equatable where Instant: Swift.Equatable {}
+extension `Time To Live`: Swift.Hashable where Instant: Swift.Hashable {}
