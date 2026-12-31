@@ -1,16 +1,9 @@
 [
   {
-    "place": "Sources/Time To Live Dependency/TTL.Store where Clock.swift insert call",
-    "digest": "53275f846ca7c26c-a88bb80396371e76",
-    "claim": "precondition",
-    "reason": "The deadline is made with advanced(by:), which InstantProtocol fixes and which can neither throw nor return nothing, and the instant of Clock.Any keeps its offset to itself, so no test before the call can see the bound. The duration must end at an instant that the clock can state. Tests hold both sides: the last instant, and an exit test for the first one past it.",
-    "writer": 10010
-  },
-  {
     "place": "Sources/Time To Live/Time To Live.swift init index",
-    "digest": "27b6d4ff355b425d",
+    "digest": "2871d06d541156eb-6b5825e560af1675",
     "claim": "precondition",
     "reason": "InstantProtocol fixes advanced(by:), which can neither throw nor return nothing, and states no bound to test before the call. The duration must end at an instant that the clock can state. Tests hold both sides for Time.Instant: the last instant, and an exit test for the first one past it.",
-    "writer": 10010
+    "writer": 11706
   }
 ]
