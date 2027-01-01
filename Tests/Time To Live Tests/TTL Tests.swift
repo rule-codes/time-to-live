@@ -1,3 +1,4 @@
+import Standard_Library_Extensions_Test_Support
 import Testing
 import Time
 
@@ -35,7 +36,7 @@ struct `TTL Tests` {
             #expect(policy.expiration == Time.Instant(secondsSinceUnixEpoch: .max))
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `a policy that ends past the last instant of its clock stops the process`() async {
             await #expect(processExitsWith: .failure) {
                 _ = TTL<Time.Instant>(.seconds(1), from: Time.Instant(secondsSinceUnixEpoch: .max))

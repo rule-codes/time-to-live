@@ -3,6 +3,7 @@
     import Clock_Dependency
     import Dependency
     import Dependency_Test_Support
+    import Standard_Library_Extensions_Test_Support
     import Testing
     import Time
     import Time_To_Live
@@ -21,7 +22,7 @@
     }
 
     extension `TTL where Clock Tests`.`TTL Dependency Tests`.Unit {
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `the injected clock supplies the current instant`() async {
             let test = Clock.Test()
             let clock = Clock.`Any`(test)

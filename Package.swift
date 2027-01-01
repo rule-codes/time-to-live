@@ -48,6 +48,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/clock", branch: "main", traits: ["Dependency"]),
         .package(url: "https://github.com/rule-codes/dependency", branch: "main"),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
         .target(name: "Time To Live"),
@@ -64,6 +65,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Time To Live"),
                 .product(name: "Time", package: "time"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
         .testTarget(
@@ -72,6 +74,7 @@ let package = Package(
                 .target(name: "Time To Live"),
                 .target(name: "Time To Live Store"),
                 .product(name: "Time", package: "time"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
         .target(
@@ -96,6 +99,7 @@ let package = Package(
                 .product(name: "Dependency", package: "dependency", condition: .when(traits: ["Dependency"])),
                 .product(name: "Dependency Test Support", package: "dependency", condition: .when(traits: ["Dependency"])),
                 .product(name: "Time", package: "time"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
     ],

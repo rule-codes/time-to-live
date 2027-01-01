@@ -3,6 +3,7 @@
     import Clock_Dependency
     import Dependency
     import Dependency_Test_Support
+    import Standard_Library_Extensions_Test_Support
     import Testing
     import Time
     import Time_To_Live
@@ -22,7 +23,7 @@
     }
 
     extension `TTL.Store where Clock Tests`.`TTL Store Dependency Tests`.Unit {
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `insert expiresIn and value resolve the injected clock`() async {
             let test = Clock.Test()
             let clock = Clock.`Any`(test)
@@ -39,7 +40,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `an absent duration never expires`() async {
             let test = Clock.Test()
             let clock = Clock.`Any`(test)
@@ -55,7 +56,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `prune drops entries expired at the injected instant`() async {
             let test = Clock.Test()
             let clock = Clock.`Any`(test)
@@ -77,7 +78,7 @@
     }
 
     extension `TTL.Store where Clock Tests`.`TTL Store Dependency Tests`.`Edge Case` {
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `a value can expire at the last instant the clock can state`() async {
             let test = Clock.Test()
             let store = TTL<Clock.`Any`<Swift.Duration>.Instant>.Store<String, Int>()
@@ -90,7 +91,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `a value that expires past the last instant of the clock stops the process`() async {
             await #expect(processExitsWith: .failure) {
                 let test = Clock.Test()
